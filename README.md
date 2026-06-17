@@ -9,7 +9,7 @@ findings recovered from `FreeRealms.exe` using [Ghidra](https://ghidra-sre.org/)
 | File | What it is |
 | --- | --- |
 | [`catalog.db`](./catalog.db) | **Source of truth.** SQLite database holding the raw catalog: `packets`, `base_families`, `c2s_ctors`, `rtti_hunt`. `PACKETS.md` and the dashboard are generated from this. |
-| [`PACKETS.md`](./PACKETS.md) | The packet-system findings: wire model, the two `Base*Packet` architectures, direction convention, RTTI-walk method, and the full roster of **348 packets across 63 families**. _Generated from `catalog.db`._ |
+| [`PACKETS.md`](./PACKETS.md) | The packet-system findings: wire model, the two `Base*Packet` architectures, direction convention, RTTI-walk method, and the full roster of **343 packets across 63 families**. _Generated from `catalog.db`._ |
 | [`packet_dashboard.html`](./packet_dashboard.html) | Self-contained interactive dashboard (no server/network needed). Open it in any browser to search/filter every packet, browse the 0–255 opcode map, and explore family inheritance. _Generated from `catalog.db`._ |
 | `build_packet_doc.py` / `build_dashboard.py` | Generators that read `catalog.db` and (re)write `PACKETS.md` and `packet_dashboard.html`. |
 | [`NPC_CAPTURES.md`](./NPC_CAPTURES.md) | How we recovered **~3,500 NPC spawns** from authentic live packet captures (NPC placement exists nowhere in the client). Covers the SOE deframer, the `UserSupplied`=zlib finding, and the `AddNpc` layout. |

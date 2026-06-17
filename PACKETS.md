@@ -67,8 +67,8 @@ Destructors are discriminated out: scalar-deleting dtors set the vftables in rev
 
 | Direction | Count |
 | --- | --- |
-| s2c | 190 |
-| c2s | 134 |
+| s2c | 173 |
+| c2s | 146 |
 | both | 24 |
 
 **By recovery status** (how firmly each packet is pinned down):
@@ -78,16 +78,16 @@ Destructors are discriminated out: scalar-deleting dtors set the vftables in rev
 | subop_verified | 201 | sub-opcode confirmed against the dispatcher |
 | subop_unnamed | 32 | sub-opcode confirmed; no RTTI name (placeholder) |
 | fields_verified | 31 | field layout decoded from the deserializer |
-| virtual_dispatch | 18 | reached via a vtable slot; behavior speculative (OpNN_ name) |
 | opcode_only | 18 | opcode known; single-class family, runtime sub-op |
 | verified | 13 | fully verified opcode + fields |
-| dispatch_mapped | 11 | mapped to a subsystem dispatch handler |
-| subop_inline | 7 | sub-op handled inline (no separate class) |
-| inline_handler | 6 | handler is inlined into the dispatcher |
-| virtual_dispatch_noop | 5 | vtable slot present but handler is a no-op |
+| rtti_confirmed | 13 |  |
+| dispatch_mapped | 10 | mapped to a subsystem dispatch handler |
+| virtual_dispatch | 8 | reached via a vtable slot; behavior speculative (OpNN_ name) |
+| subop_inline | 5 | sub-op handled inline (no separate class) |
+| inline_handler | 4 | handler is inlined into the dispatcher |
+| virtual_dispatch_noop | 3 | vtable slot present but handler is a no-op |
 | base_found | 3 | base opcode + fields known |
 | opcode_verified | 2 | opcode confirmed |
-| semantic | 1 | identified by semantic/string evidence |
 
 ## 6. Mixed-direction (bidirectional) opcodes
 
@@ -114,18 +114,21 @@ Nine opcodes act as **two-way subsystem channels**: requests and results/broadca
 | ingamepurchase | 28 | 0 | 28 | 0 |
 | encounter | 23 | 23 | 0 | 0 |
 | group | 15 | 15 | 0 | 0 |
-| base | 15 | 0 | 15 | 0 |
 | inventory | 14 | 14 | 0 | 0 |
+| base | 13 | 0 | 13 | 0 |
 | minigame | 8 | 0 | 0 | 8 |
 | combat | 7 | 2 | 5 | 0 |
+| walldata | 6 | 6 | 0 | 0 |
 | chat | 6 | 6 | 0 | 0 |
 | repeatingactivity | 5 | 0 | 5 | 0 |
 | Gateway | 5 | 0 | 5 | 0 |
 | vehicle | 4 | 0 | 0 | 4 |
 | socialshare | 4 | 2 | 2 | 0 |
+| session | 4 | 4 | 0 | 0 |
 | recipe | 4 | 0 | 4 | 0 |
 | progressivequest | 4 | 0 | 4 | 0 |
 | fotomat | 4 | 4 | 0 | 0 |
+| zone | 3 | 3 | 0 | 0 |
 | playertitle | 3 | 0 | 3 | 0 |
 | namechange | 3 | 0 | 3 | 0 |
 | claim | 3 | 0 | 3 | 0 |
@@ -134,21 +137,19 @@ Nine opcodes act as **two-way subsystem channels**: requests and results/broadca
 | report | 2 | 2 | 0 | 0 |
 | promotional | 2 | 0 | 2 | 0 |
 | namecheck | 2 | 1 | 1 | 0 |
-| zone | 1 | 1 | 0 | 0 |
+| PlayerUpdate | 2 | 0 | 2 | 0 |
 | system | 1 | 0 | 0 | 1 |
 | social | 1 | 0 | 0 | 1 |
-| session | 1 | 1 | 0 | 0 |
 | objective | 1 | 0 | 0 | 1 |
+| metrics | 1 | 1 | 0 | 0 |
 | loyalty | 1 | 0 | 0 | 1 |
 | fishing | 1 | 0 | 0 | 1 |
 | factory | 1 | 0 | 0 | 1 |
 | ability | 1 | 0 | 0 | 1 |
-| PlayerUpdate | 1 | 0 | 1 | 0 |
 | Ignore | 1 | 0 | 1 | 0 |
 | Friend | 1 | 0 | 1 | 0 |
 | ClientUpdate | 1 | 0 | 1 | 0 |
 | AdventurersJournal | 1 | 0 | 1 | 0 |
-| Ability | 1 | 0 | 1 | 0 |
 
 ## 8. Full family roster
 
