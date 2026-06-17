@@ -12,6 +12,12 @@ findings recovered from `FreeRealms.exe` using [Ghidra](https://ghidra-sre.org/)
 | [`PACKETS.md`](./PACKETS.md) | The packet-system findings: wire model, the two `Base*Packet` architectures, direction convention, RTTI-walk method, and the full roster of **348 packets across 63 families**. _Generated from `catalog.db`._ |
 | [`packet_dashboard.html`](./packet_dashboard.html) | Self-contained interactive dashboard (no server/network needed). Open it in any browser to search/filter every packet, browse the 0–255 opcode map, and explore family inheritance. _Generated from `catalog.db`._ |
 | `build_packet_doc.py` / `build_dashboard.py` | Generators that read `catalog.db` and (re)write `PACKETS.md` and `packet_dashboard.html`. |
+| [`NPC_CAPTURES.md`](./NPC_CAPTURES.md) | How we recovered **~3,500 NPC spawns** from authentic live packet captures (NPC placement exists nowhere in the client). Covers the SOE deframer, the `UserSupplied`=zlib finding, and the `AddNpc` layout. |
+| `captures/` | Authentic live Free Realms UDP captures (pcap/pcapng) against the real `64.37.170.6` servers — the raw source for NPC extraction. |
+| `tools/pcap_io.py`, `tools/soe_decode.py`, `tools/decode_npcs.py` | Zero-dependency pcap reader, SOE/UdpLibrary deframer, and `AddNpc` extractor. |
+| `tools/label_areas.py`, `tools/render_map.py` | Label spawns by FabledRealms area/region (via `FabledRealmsAreas.xml`) and render the SVG spawn map. |
+| `data/npc_spawns_unique.{json,csv}` | Deduped NPC spawn table (guid, name/model id, position, heading) + raw per-capture `npc_spawns.json`. |
+| `data/npc_spawns_labeled.{json,csv}`, `data/npc_map.svg` | Region/area-labelled spawns and the rendered spawn map. |
 
 ## Regenerating the docs
 
